@@ -8,6 +8,9 @@ import mysql.connector
 from pymongo import MongoClient
 from config import MYSQL_CONFIG, MONGO_URI, MONGO_DB_NAME, RECORD_SCALES, CONCURRENCY_THREADS
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RESULTS_DIR = os.path.join(BASE_DIR, 'results')
+
 # Fixed seed for strict reproducibility
 RANDOM_SEED = 42
 random.seed(RANDOM_SEED)
@@ -166,7 +169,7 @@ def execute_workload(worker_fn, threads, total_queries):
     }
 
 def run_benchmark():
-    os.makedirs('results', exist_ok=True)
+    os.makedirs(RESULTS_DIR, exist_ok=True)
     results = []
     TOTAL_QUERIES = 1000
 
@@ -197,8 +200,9 @@ def run_benchmark():
                 results.append(row)
 
     df = pd.DataFrame(results)
-    df.to_csv('results/raw_benchmark_results.csv', index=False)
-    print("\nCompleted! Saved detailed metrics to results/raw_benchmark_results.csv")
+    csv_path = os.path.join(RESULTS_DIR, 'raw_benchmark_results.csv')
+    df.to_csv(csv_path, index=False)
+    print(f"\nCompleted! Saved detailed metrics to {csv_path}")
 
 if __name__ == "__main__":
     run_benchmark()

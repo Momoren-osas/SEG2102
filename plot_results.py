@@ -1,9 +1,13 @@
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RESULTS_DIR = os.path.join(BASE_DIR, 'results')
+
 sns.set_theme(style="whitegrid")
-df = pd.read_csv('results/raw_benchmark_results.csv')
+df = pd.read_csv(os.path.join(RESULTS_DIR, 'raw_benchmark_results.csv'))
 
 max_scale = df['Scale'].max()
 subset = df[df['Scale'] == max_scale]
@@ -20,7 +24,7 @@ plt.xlabel('Concurrent Worker Threads', fontsize=10)
 plt.ylabel('p95 Tail Latency (ms)', fontsize=10)
 plt.legend()
 plt.tight_layout()
-plt.savefig('results/p95_latency_comparison.png', dpi=300)
+plt.savefig(os.path.join(RESULTS_DIR, 'p95_latency_comparison.png'), dpi=300)
 plt.close()
 
 # Fig 2: Throughput Comparison Bar Chart at Max Concurrency
@@ -37,7 +41,7 @@ plt.title(f'Throughput Comparison at {max_threads} Threads (N = {max_scale} Reco
 plt.ylabel('Throughput (Operations / sec)', fontsize=10)
 plt.xticks(rotation=15)
 plt.tight_layout()
-plt.savefig('results/throughput_ablation.png', dpi=300)
+plt.savefig(os.path.join(RESULTS_DIR, 'throughput_ablation.png'), dpi=300)
 plt.close()
 
 print("Saved results/p95_latency_comparison.png and results/throughput_ablation.png")
